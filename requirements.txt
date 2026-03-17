@@ -1,0 +1,4 @@
+# Dependencies
+openai
+python-dotenv
+pyyaml

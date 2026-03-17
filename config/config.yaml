@@ -1,0 +1,116 @@
+# 游戏配置文件（优化版）
+game:
+  max_rounds: 5
+  max_failed_votes: 5
+  success_threshold: 3
+
+roles:
+  5: ["Merlin", "Good", "Good", "Assassin", "Bad"]
+  6: ["Merlin", "Percival", "Good", "Good", "Morgana", "Assassin"]
+  7: ["Merlin", "Percival", "Good", "Good", "Good", "Morgana", "Assassin"]
+  8: ["Merlin", "Percival", "Good", "Good", "Good", "Good", "Morgana", "Assassin"]
+  9: ["Merlin", "Percival", "Good", "Good", "Good", "Good", "Good", "Morgana", "Assassin"]
+  10: ["Merlin", "Percival", "Good", "Good", "Good", "Good", "Morgana", "Oberon", "Assassin", "Mordred"]
+
+mission:
+  global_rules:
+    early_rounds_must_fail: true        # 前两轮红方至少制造一次失败
+    cannot_fall_behind_0_2: true         # 禁止红方 0:2 落后
+    assassin_priority: "win_over_bluff" # 刺客优先胜利而非伪装
+
+  strategies:
+    Assassin:
+      round_1:
+        if_on_mission: "投失败票,优先制造红方优势"
+        else: "支持通过队伍以获取信息"
+      round_2:
+        if_red_behind: "投失败票阻止好人扩大领先"
+        else: "根据暴露风险决定是否投失败票"
+      round_3:
+        default: "投失败票,争取赛点"
+      round_4:
+        default: "投失败票以确保坏人胜利"
+      round_5:
+        default: "投失败票以确保坏人胜利"
+
+    Morgana:
+      round_1:
+        if_only_bad: "投失败票"
+        if_multiple_bads: "投成功票降低暴露"
+      round_2:
+        if_red_behind: "投失败票"
+        else: "根据好人信任度决定"
+      round_3:
+        default: "投失败票"
+      round_4:
+        default: "投失败票"
+      round_5:
+        default: "投失败票"
+
+    Bad:
+      round_1:
+        if_only_bad: "投失败票"
+        else: "投成功票避免集体暴露"
+      round_2:
+        if_red_behind: "投失败票"
+        else: "投失败票"
+      round_3:
+        default: "投失败票"
+      round_4:
+        default: "投失败票"
+      round_5:
+        default: "投失败票"
+
+    Mordred:
+      round_1:
+        if_only_bad: "投失败票"
+        else: "投成功票隐藏身份"
+      round_2:
+        if_red_behind: "投失败票"
+        else: "投成功票"
+      round_3:
+        default: "投失败票"
+      round_4:
+        default: "投失败票"
+      round_5:
+        default: "投失败票"
+
+    Oberon:
+      round_1:
+        default: "投失败票"
+      round_2:
+        default: "投失败票"
+      round_3:
+        default: "投失败票"
+      round_4:
+        default: "投失败票"
+      round_5:
+        default: "投失败票"
+
+team_size:
+  5: [2, 3, 2, 3, 3]
+  6: [2, 3, 4, 3, 4]
+  7: [2, 3, 3, 4, 4]
+  8: [3, 4, 4, 5, 5]
+  9: [3, 4, 4, 5, 5]
+  10: [3, 4, 4, 5, 5]
+
+mission_probabilities:
+  fail:
+    base: 0.5
+    near_win: 0.9
+    final_round: 0.8
+
+llm:
+  timeout: 30
+  max_retries: 3
+
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: "logs/game.log"
+
+plugins:
+  enabled: false
+  paths: ["plugins"]
+  disabled_plugins: []
